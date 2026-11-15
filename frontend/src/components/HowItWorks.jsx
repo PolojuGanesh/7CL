@@ -1,20 +1,18 @@
-import Icon from "./Icon.jsx";
-
 const steps = [
   {
     number: "01",
-    title: "Create or join a room",
-    description: "Start your own league or join your friends. Set the rules and bring your people together.",
+    title: "Create a room",
+    description: "Set up a private league for your group.",
   },
   {
     number: "02",
-    title: "Build your squad at auction",
-    description: "Bid live for the players you believe in. Balance your budget, trust your gut, make every pick count.",
+    title: "Invite your friends",
+    description: "Share your room and bring everyone together.",
   },
   {
     number: "03",
-    title: "Play for the top spot",
-    description: "Track the leaderboard, follow every stat, and take your team all the way to the final.",
+    title: "Build your team",
+    description: "Bid live and draft a squad to compete.",
   },
 ];
 
@@ -23,17 +21,21 @@ function HowItWorks() {
     <section className="how-section section-pad" id="how-it-works">
       <div className="page-shell how-layout">
         <div className="how-heading">
-          <p className="eyebrow"><span className="eyebrow-line" /> EASY TO GET IN. HARD TO LEAVE.</p>
-          <h2>Your team.<br /><span>Your tactics.</span><br />Your trophy.</h2>
-          <p>Three simple steps stand between you and the top of the table.</p>
-          <a className="button button-gold" href="#auctions">Get in the game <Icon name="arrow" size={16} /></a>
+          <p className="eyebrow">
+            <span className="eyebrow-line" /> GET STARTED
+          </p>
+          <h2>
+            Three simple <span>steps.</span>
+          </h2>
         </div>
         <div className="steps-list">
           {steps.map((step) => (
             <article className="step" key={step.number}>
               <span className="step-index">{step.number}</span>
-              <div><h3>{step.title}</h3><p>{step.description}</p></div>
-              <span className="step-arrow"><Icon name="arrow" size={18} /></span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
             </article>
           ))}
         </div>

@@ -31,18 +31,24 @@ test("normalizePlayerInput accepts complete player details and normalizes text",
 });
 
 test("normalizePlayerInput rejects missing player details", () => {
-  assert.throws(() => normalizePlayerInput({ ...validPlayer, stats: undefined }), {
-    name: "AppError",
-    code: "INVALID_PLAYER",
-  });
+  assert.throws(
+    () => normalizePlayerInput({ ...validPlayer, stats: undefined }),
+    {
+      name: "AppError",
+      code: "INVALID_PLAYER",
+    },
+  );
 });
 
 test("normalizePlayerInput rejects unexpected fields", () => {
-  assert.throws(() => normalizePlayerInput({ ...validPlayer, owner: "public" }), (error) => {
-    assert.ok(error instanceof AppError);
-    assert.equal(error.code, "INVALID_PLAYER");
-    return true;
-  });
+  assert.throws(
+    () => normalizePlayerInput({ ...validPlayer, owner: "public" }),
+    (error) => {
+      assert.ok(error instanceof AppError);
+      assert.equal(error.code, "INVALID_PLAYER");
+      return true;
+    },
+  );
 });
 
 test("normalizePlayerInput rejects invalid role, country, and numeric statistics", () => {

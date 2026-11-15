@@ -1,20 +1,19 @@
 import { useEffect } from "react";
-import AuctionBoard from "./components/AuctionBoard.jsx";
-import Features from "./components/Features.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
-import LeagueStats from "./components/LeagueStats.jsx";
 import LoginPage from "./components/auth/LoginPage.jsx";
 import RegisterPage from "./components/auth/RegisterPage.jsx";
 import LiveAuctionPage from "./components/auction/LiveAuctionPage.jsx";
+import MatchGamePage from "./components/auction/MatchGamePage.jsx";
 import { RoomProvider } from "./contexts/RoomContext.jsx";
 import { useAuth } from "./contexts/useAuth.js";
 import { RoomProviderStatus } from "./components/auction/RoomProviderStatus.jsx";
 import {
   HistoryPage,
   LeaderboardPage,
+  MatchesPage,
   OverviewPage,
   PlayersPage,
   SettingsPage,
@@ -54,7 +53,8 @@ function App() {
 
   const isAuthenticationPage = path === "/login" || path === "/register";
   if (user && isAuthenticationPage) return <RedirectTo path="/overview" />;
-  if (!user && !isAuthenticationPage && path !== "/") return <RedirectTo path="/login" />;
+  if (!user && !isAuthenticationPage && path !== "/")
+    return <RedirectTo path="/login" />;
 
   if (path === "/login") return <LoginPage />;
   if (path === "/register") return <RegisterPage />;
@@ -64,10 +64,7 @@ function App() {
       <main>
         <Header />
         <Hero />
-        <LeagueStats />
-        <Features />
         <HowItWorks />
-        <AuctionBoard />
         <Footer />
       </main>
     );
@@ -78,6 +75,8 @@ function App() {
       {path === "/overview" && <OverviewPage />}
       {path === "/team" && <TeamPage />}
       {path === "/players" && <PlayersPage />}
+      {path === "/matches" && <MatchesPage />}
+      {path === "/match" && <MatchGamePage />}
       {path === "/leaderboard" && <LeaderboardPage />}
       {path === "/history" && <HistoryPage />}
       {path === "/settings" && <SettingsPage />}
@@ -86,6 +85,8 @@ function App() {
         "/overview",
         "/team",
         "/players",
+        "/matches",
+        "/match",
         "/leaderboard",
         "/history",
         "/settings",

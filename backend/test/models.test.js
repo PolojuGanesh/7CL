@@ -10,8 +10,16 @@ test("room model bounds participant and auction history data", () => {
     code: "ABC123",
     createdBy: new mongoose.Types.ObjectId(),
     participants: [
-      { userId: new mongoose.Types.ObjectId(), teamName: "Home XI", budgetLakhs: 1000 },
-      { userId: new mongoose.Types.ObjectId(), teamName: "Away XI", budgetLakhs: 1000 },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Home XI",
+        budgetLakhs: 1000,
+      },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Away XI",
+        budgetLakhs: 1000,
+      },
     ],
   });
 
@@ -29,8 +37,16 @@ test("room model only accepts squad sizes from 13 through 22", () => {
     createdBy: new mongoose.Types.ObjectId(),
     maxSquadSize: 12,
     participants: [
-      { userId: new mongoose.Types.ObjectId(), teamName: "Home XI", budgetLakhs: 1000 },
-      { userId: new mongoose.Types.ObjectId(), teamName: "Away XI", budgetLakhs: 1000 },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Home XI",
+        budgetLakhs: 1000,
+      },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Away XI",
+        budgetLakhs: 1000,
+      },
     ],
   });
 
@@ -45,18 +61,27 @@ test("room model only accepts squad sizes from 13 through 22", () => {
 
 test("room model supports 300 auction history entries and rejects larger histories", () => {
   const playerId = new mongoose.Types.ObjectId();
-  const events = (count) => Array.from({ length: count }, (_, index) => ({
-    playerId,
-    playerName: `Player ${index}`,
-    type: "unsold",
-  }));
+  const events = (count) =>
+    Array.from({ length: count }, (_, index) => ({
+      playerId,
+      playerName: `Player ${index}`,
+      type: "unsold",
+    }));
   const room = new Room({
     name: "Weekend League",
     code: "ABC123",
     createdBy: new mongoose.Types.ObjectId(),
     participants: [
-      { userId: new mongoose.Types.ObjectId(), teamName: "Home XI", budgetLakhs: 1000 },
-      { userId: new mongoose.Types.ObjectId(), teamName: "Away XI", budgetLakhs: 1000 },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Home XI",
+        budgetLakhs: 1000,
+      },
+      {
+        userId: new mongoose.Types.ObjectId(),
+        teamName: "Away XI",
+        budgetLakhs: 1000,
+      },
     ],
     auction: { events: events(300) },
   });
@@ -64,7 +89,10 @@ test("room model supports 300 auction history entries and rejects larger histori
   assert.equal(room.validateSync(), undefined);
 
   room.auction.events = events(301);
-  assert.equal(room.validateSync().errors["auction.events"].name, "ValidatorError");
+  assert.equal(
+    room.validateSync().errors["auction.events"].name,
+    "ValidatorError",
+  );
 });
 
 test("user model rejects a watchlist beyond its maximum size", () => {

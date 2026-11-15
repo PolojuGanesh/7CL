@@ -31,7 +31,9 @@ export const config = {
 };
 
 if (config.jwtSecret.length < 32 || config.jwtSecret.includes("replace-with")) {
-  throw new Error("JWT_SECRET must be a unique secret containing at least 32 characters.");
+  throw new Error(
+    "JWT_SECRET must be a unique secret containing at least 32 characters.",
+  );
 }
 
 if (!Number.isInteger(config.port) || config.port < 1 || config.port > 65535) {

@@ -9,7 +9,13 @@ const playerFields = new Set([
   "stats",
   "active",
 ]);
-const statFields = new Set(["matches", "runs", "wickets", "average", "strikeRate"]);
+const statFields = new Set([
+  "matches",
+  "runs",
+  "wickets",
+  "average",
+  "strikeRate",
+]);
 const roles = new Set(["Batter", "Bowler", "All-rounder", "Wicket-keeper"]);
 
 function reject(message) {
@@ -21,22 +27,37 @@ function hasOnlyFields(value, fields) {
 }
 
 export function normalizePlayerInput(body) {
-  if (!body || typeof body !== "object" || Array.isArray(body) || !hasOnlyFields(body, playerFields)) {
+  if (
+    !body ||
+    typeof body !== "object" ||
+    Array.isArray(body) ||
+    !hasOnlyFields(body, playerFields)
+  ) {
     reject("Player details contain invalid fields.");
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  const initials = typeof body.initials === "string" ? body.initials.trim().toUpperCase() : "";
-  const country = typeof body.country === "string" ? body.country.trim().toUpperCase() : "";
+  const initials =
+    typeof body.initials === "string" ? body.initials.trim().toUpperCase() : "";
+  const country =
+    typeof body.country === "string" ? body.country.trim().toUpperCase() : "";
 
-  if (name.length < 2 || name.length > 80) reject("Player name must be between 2 and 80 characters.");
-  if (!/^[A-Z]{1,4}$/.test(initials)) reject("Initials must contain 1 to 4 letters.");
+  if (name.length < 2 || name.length > 80)
+    reject("Player name must be between 2 and 80 characters.");
+  if (!/^[A-Z]{1,4}$/.test(initials))
+    reject("Initials must contain 1 to 4 letters.");
   if (!roles.has(body.role)) reject("Choose a valid player role.");
-  if (!/^[A-Z]{2,3}$/.test(country)) reject("Country must be a 2- or 3-letter country code.");
+  if (!/^[A-Z]{2,3}$/.test(country))
+    reject("Country must be a 2- or 3-letter country code.");
   if (!Number.isFinite(body.basePriceLakhs) || body.basePriceLakhs < 1) {
     reject("Base price must be at least 1 lakh.");
   }
-  if (!body.stats || typeof body.stats !== "object" || Array.isArray(body.stats) || !hasOnlyFields(body.stats, statFields)) {
+  if (
+    !body.stats ||
+    typeof body.stats !== "object" ||
+    Array.isArray(body.stats) ||
+    !hasOnlyFields(body.stats, statFields)
+  ) {
     reject("Complete all player statistics.");
   }
 
@@ -50,7 +71,8 @@ export function normalizePlayerInput(body) {
       reject(`${field} must be a non-negative number.`);
     }
   }
-  if (typeof body.active !== "boolean") reject("Choose whether the player is active.");
+  if (typeof body.active !== "boolean")
+    reject("Choose whether the player is active.");
 
   return {
     name,

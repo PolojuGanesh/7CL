@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "https://sevencl-backend.onrender.com";
+const API_BASE =
+  import.meta.env.VITE_API_BASE_URL ??
+  (import.meta.env.DEV ? "" : "https://sevencl-backend.onrender.com");
 const ACCESS_TOKEN_KEY = "7cl_access_token";
 
 export function getAccessToken() {
@@ -38,7 +40,8 @@ export async function apiRequest(path, options = {}) {
     credentials: "include",
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   });
-  const payload = response.status === 204 ? null : await response.json().catch(() => null);
+  const payload =
+    response.status === 204 ? null : await response.json().catch(() => null);
 
   if (!response.ok) {
     throw new ApiError(

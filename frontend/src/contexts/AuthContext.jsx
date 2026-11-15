@@ -20,7 +20,9 @@ export function AuthProvider({ children, skipSession = false }) {
           if (error.status === 401) {
             clearAccessToken();
           } else {
-            setSessionError(error.message ?? "Could not connect to the 7CL API.");
+            setSessionError(
+              error.message ?? "Could not connect to the 7CL API.",
+            );
           }
         }
       })
@@ -28,34 +30,45 @@ export function AuthProvider({ children, skipSession = false }) {
         if (active) setLoading(false);
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [skipSession]);
 
-  const value = useMemo(() => ({
-    user,
-    loading,
-    sessionError,
-    async login(credentials) {
-      const result = await apiRequest("/auth/login", { method: "POST", body: credentials });
-      setAccessToken(result.accessToken);
-      setUser(result.user);
-      return result.user;
-    },
-    async register(details) {
-      const result = await apiRequest("/auth/register", { method: "POST", body: details });
-      setAccessToken(result.accessToken);
-      setUser(result.user);
-      return result.user;
-    },
-    async logout() {
-      await apiRequest("/auth/logout", { method: "POST", body: {} });
-      clearAccessToken();
-      setUser(null);
-    },
-    updateUser(nextUser) {
-      setUser(nextUser);
-    },
-  }), [user, loading, sessionError]);
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      sessionError,
+      async login(credentials) {
+        const result = await apiRequest("/auth/login", {
+          method: "POST",
+          body: credentials,
+        });
+        setAccessToken(result.accessToken);
+        setUser(result.user);
+        return result.user;
+      },
+      async register(details) {
+        const result = await apiRequest("/auth/register", {
+          method: "POST",
+          body: details,
+        });
+        setAccessToken(result.accessToken);
+        setUser(result.user);
+        return result.user;
+      },
+      async logout() {
+        await apiRequest("/auth/logout", { method: "POST", body: {} });
+        clearAccessToken();
+        setUser(null);
+      },
+      updateUser(nextUser) {
+        setUser(nextUser);
+      },
+    }),
+    [user, loading, sessionError],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

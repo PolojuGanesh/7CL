@@ -72,6 +72,8 @@ build environment to override that default. On the backend, set `CLIENT_ORIGIN`
 to `https://sevencl-frontend.onrender.com,https://sevencl-admin.onrender.com`
 to allow both deployed apps through CORS. Also configure the backend's
 `MONGODB_URI`, a unique `JWT_SECRET`, and `NODE_ENV=production`.
+Deploy the backend with the player-management routes before deploying the
+admin app; local admin development uses the Vite proxy to `http://localhost:4000`.
 The API uses a secure `SameSite=None` session cookie in production so browsers
 can send it between the separate Render frontend and backend origins. The
 initial `GET /api/auth/me` request on a signed-out visit returns `401` by
@@ -82,11 +84,13 @@ allows sessions to work when browsers block cross-site cookies. If API
 requests are rejected, verify that the frontend origin is listed in
 `CLIENT_ORIGIN`.
 
-Add auction players from the standalone admin app. It submits the complete
-player profile, role, country code, base price, career statistics, and auction
-availability to the API. The admin endpoint does not require sign-in; anyone
-who can reach the admin app can add players. Do not expose it publicly unless
-that is intended.
+Manage auction players from the standalone admin app. The catalogue includes
+active and archived players; admins can add or edit a complete player profile,
+or archive and restore a player. Archiving makes a player unavailable for
+future auctions while retaining the record for existing auction and history
+references. The admin endpoints do not require sign-in; anyone who can reach
+the admin app can manage players. Do not expose it publicly unless that is
+intended.
 
 ## Checks
 

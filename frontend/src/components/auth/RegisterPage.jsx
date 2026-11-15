@@ -16,7 +16,9 @@ function RegisterPage() {
     setMessage("");
 
     if (password !== confirmPassword) {
-      setMessage("The passwords do not match. Check both fields and try again.");
+      setMessage(
+        "The passwords do not match. Check both fields and try again.",
+      );
       return;
     }
 
@@ -28,7 +30,11 @@ function RegisterPage() {
       });
       window.location.assign("/overview");
     } catch (error) {
-      setMessage(error instanceof ApiError ? error.message : "Could not connect to 7CL. Check that the API server is running.");
+      setMessage(
+        error instanceof ApiError
+          ? error.message
+          : "Could not connect to 7CL. Check that the API server is running.",
+      );
     }
   }
 
@@ -37,7 +43,11 @@ function RegisterPage() {
       title="Create your account"
       description="Join the league and start building your dream team."
       variant="register"
-      footer={<>Already have an account? <a href="/login">Log in</a></>}
+      footer={
+        <>
+          Already have an account? <a href="/login">Log in</a>
+        </>
+      }
     >
       <form className="auth-form" onSubmit={handleSubmit}>
         <label className="auth-field">
@@ -83,7 +93,9 @@ function RegisterPage() {
             required
           />
         </label>
-        <button className="button button-gold auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+        <button className="button button-gold auth-submit" type="submit">
+          Create account
+        </button>
         <AuthFeedback message={message} />
       </form>
     </AuthLayout>

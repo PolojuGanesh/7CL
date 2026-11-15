@@ -11,17 +11,25 @@ export async function authenticate(request, _response, next) {
     const token = authorization.startsWith("Bearer ")
       ? authorization.slice(7)
       : request.cookies?.["7cl_session"];
-    if (!token) throw new AppError(401, "Sign in to continue.", "AUTH_REQUIRED");
+    if (!token)
+      throw new AppError(401, "Sign in to continue.", "AUTH_REQUIRED");
 
     const claims = verifyAccessToken(token);
     const user = await User.findById(claims.sub);
-    if (!user) throw new AppError(401, "This session is no longer valid.", "SESSION_INVALID");
+    if (!user)
+      throw new AppError(
+        401,
+        "This session is no longer valid.",
+        "SESSION_INVALID",
+      );
 
     request.user = user;
     next();
   } catch (error) {
     if (error instanceof AppError) return next(error);
-    return next(new AppError(401, "This session is no longer valid.", "SESSION_INVALID"));
+    return next(
+      new AppError(401, "This session is no longer valid.", "SESSION_INVALID"),
+    );
   }
 }
 

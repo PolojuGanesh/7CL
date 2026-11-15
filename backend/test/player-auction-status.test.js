@@ -17,9 +17,11 @@ test("player auction statuses track the latest result, current ownership, and re
       ],
       releasedPlayerIds: [releasedPlayerId],
     },
-    participants: [{
-      squad: [{ playerId: soldPlayerId }],
-    }],
+    participants: [
+      {
+        squad: [{ playerId: soldPlayerId }],
+      },
+    ],
   };
 
   const statuses = getPlayerAuctionStatuses(room);

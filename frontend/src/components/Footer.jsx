@@ -8,7 +8,9 @@ function Footer() {
           <span className="brand-caption">SEVEN CRICKET LEAGUE</span>
         </a>
         <p>Built for the love of the game.</p>
-        <span className="footer-copyright">© 2025 7CL. ALL RIGHTS RESERVED.</span>
+        <span className="footer-copyright">
+          © 2025 7CL. ALL RIGHTS RESERVED.
+        </span>
       </div>
     </footer>
   );

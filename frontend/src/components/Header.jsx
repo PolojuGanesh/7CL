@@ -1,12 +1,7 @@
 import { useState } from "react";
 import Icon from "./Icon.jsx";
 
-const navItems = [
-  ["Home", "#home"],
-  ["Features", "#features"],
-  ["How it works", "#how-it-works"],
-  ["Auctions", "/auction"],
-];
+const navItems = [["How it works", "#how-it-works"]];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,7 +9,12 @@ function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="7CL home" onClick={closeMenu}>
+      <a
+        className="brand"
+        href="#home"
+        aria-label="7CL home"
+        onClick={closeMenu}
+      >
         <span className="brand-mark">7CL</span>
         <span className="brand-divider" />
         <span className="brand-caption">SEVEN CRICKET LEAGUE</span>
@@ -28,21 +28,27 @@ function Header() {
       >
         <Icon name={menuOpen ? "close" : "menu"} size={22} />
       </button>
-      <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-        {navItems.map(([label, href], index) => (
-          <a
-            className={index === 0 ? "nav-link is-active" : "nav-link"}
-            href={href}
-            key={label}
-            onClick={closeMenu}
-          >
+      <nav
+        className={`main-nav${menuOpen ? " is-open" : ""}`}
+        aria-label="Main navigation"
+      >
+        {navItems.map(([label, href]) => (
+          <a className="nav-link" href={href} key={label} onClick={closeMenu}>
             {label}
           </a>
         ))}
-        <a className="button button-quiet nav-login" href="/login" onClick={closeMenu}>
+        <a
+          className="button button-quiet nav-login"
+          href="/login"
+          onClick={closeMenu}
+        >
           Log in
         </a>
-        <a className="button button-gold nav-signup" href="/register" onClick={closeMenu}>
+        <a
+          className="button button-gold nav-signup"
+          href="/register"
+          onClick={closeMenu}
+        >
           Sign up
         </a>
       </nav>
