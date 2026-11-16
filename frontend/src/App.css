@@ -5193,3 +5193,11 @@ main {
     margin-left: 0;
   }
 }
+
+.room-provider-status {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
