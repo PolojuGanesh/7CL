@@ -9,7 +9,7 @@ function Footer() {
         </a>
         <p>Built for the love of the game.</p>
         <span className="footer-copyright">
-          © 2025 7CL. ALL RIGHTS RESERVED.
+          {`© ${new Date().getFullYear()} 7CL. ALL RIGHTS RESERVED.`}
         </span>
       </div>
     </footer>
