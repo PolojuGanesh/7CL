@@ -663,6 +663,10 @@ function MatchGamePage() {
                 <p>
                   Select 11 players from your auction squad. The role
                   composition will be validated when you confirm.
+                  <br />
+                  <b className="text-[#e3b951]">
+                    WK · 1-3 | BAT · 2-5 | ALL · 2-5 | BOW · 3-5
+                  </b>
                 </p>
                 <div className="xi-picker-grid">
                   {ownSquad.map((player) => (
@@ -896,7 +900,7 @@ function MatchGamePage() {
             )}
             {!isBatting && game.nextBatterSlot && !nextBallPaused && (
               <span className="match-pulse">
-                Waiting for {myTeamName} to select{" "}
+                Waiting for {opponentName} to select{" "}
                 {needsOpeners ? "the opening batters" : "a replacement batter"}…
               </span>
             )}
@@ -933,7 +937,7 @@ function MatchGamePage() {
             )}
             {!isBowling && !game.bowlerId && !nextBallPaused && (
               <span className="match-pulse">
-                Waiting for {myTeamName} to choose this over’s bowler…
+                Waiting for {opponentName} to choose this over’s bowler…
               </span>
             )}
             {nextBallPaused ? (
@@ -978,18 +982,6 @@ function MatchGamePage() {
           </section>
         )}
 
-        {scorecardInnings.map((innings, index) => (
-          <ScorecardPanel
-            key={`${innings.superOverNumber}-${innings.inningsNumber}-${index}`}
-            innings={innings}
-            teamName={
-              innings.battingPlayer === match.homeTeamId
-                ? match.homeTeamName
-                : match.awayTeamName
-            }
-          />
-        ))}
-
         {isCompleted && (
           <section className="room-panel match-stage-panel match-winner-panel">
             <span className="room-metric-icon gold">
@@ -1026,6 +1018,18 @@ function MatchGamePage() {
             </a>
           </section>
         )}
+
+        {scorecardInnings.map((innings, index) => (
+          <ScorecardPanel
+            key={`${innings.superOverNumber}-${innings.inningsNumber}-${index}`}
+            innings={innings}
+            teamName={
+              innings.battingPlayer === match.homeTeamId
+                ? match.homeTeamName
+                : match.awayTeamName
+            }
+          />
+        ))}
 
         {game.ballHistory?.length > 0 && (
           <section className="room-panel match-history-panel">

@@ -33,6 +33,7 @@ const participantSchema = new mongoose.Schema(
       matchesPlayed: { type: Number, default: 0, min: 0 },
       wins: { type: Number, default: 0, min: 0 },
       losses: { type: Number, default: 0, min: 0 },
+      netRunRate: { type: Number, default: 0 },
       totalRuns: { type: Number, default: 0, min: 0 },
       totalWickets: { type: Number, default: 0, min: 0 },
       fours: { type: Number, default: 0, min: 0 },

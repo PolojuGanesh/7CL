@@ -1065,69 +1065,40 @@ function LeaderboardPage() {
     emptyLeaderboard,
   );
   const rankedTeams = [...(data.leaderboard ?? [])].sort(
-    (left, right) => right.points - left.points,
+    (left, right) =>
+      right.points - left.points ||
+      (right.matchStats?.netRunRate ?? 0) - (left.matchStats?.netRunRate ?? 0),
   );
   return (
     <RoomLayout activePath="/leaderboard" breadcrumb="Leaderboard">
       <div className="room-page-content">
         <PageHeading
-          eyebrow="SEASON 07 · AFTER ROUND 02"
+          eyebrow="CURRENT STANDINGS"
           title="League"
           accent="leaderboard"
-          description="The race for the top spot is on."
-          action={
-            <span className="season-badge">
-              <Icon name="trophy" size={15} /> SEASON 07
-            </span>
-          }
+          description="Teams earn 2 points for each match win."
         />
-        <div className="leaderboard-podium">
-          {rankedTeams.slice(0, 3).map((team, index) => (
-            <article
-              className={`podium-card podium-${index + 1}`}
-              key={team.userId}
-            >
-              <span className="podium-rank">0{index + 1}</span>
-              <span className="podium-avatar avatar-teal">
-                {team.teamName
-                  .split(" ")
-                  .map((word) => word[0])
-                  .join("")
-                  .slice(0, 3)}
-              </span>
-              <strong>{team.teamName}</strong>
-              <small>
-                {team.players} players · {formatLakhs(team.spentLakhs)} spent
-              </small>
-              <b>
-                {team.points.toLocaleString()} <span>PTS</span>
-              </b>
-            </article>
-          ))}
-        </div>
         <section className="room-panel room-table-panel">
           <div className="room-panel-heading">
             <div>
               <span className="auction-overline">FULL STANDINGS</span>
-              <small>Match stats update after completed fixtures</small>
+              <small>NRR breaks ties on points</small>
             </div>
             <span className="roster-live">
               <i /> LIVE TABLE
             </span>
           </div>
-          <div className="roster-table-wrap">
+          <div className="roster-table-wrap leaderboard-table-wrap">
             <table className="room-table leaderboard-table">
               <thead>
                 <tr>
-                  <th>RANK</th>
-                  <th>TEAM</th>
-                  <th>SQUAD</th>
-                  <th>SPENT</th>
-                  <th>MATCHES</th>
-                  <th>W-L</th>
-                  <th>RUNS/WKTS</th>
-                  <th>RATING</th>
-                  <th>POINTS</th>
+                  <th title="Rank">RK</th>
+                  <th title="Team">T</th>
+                  <th title="Matches played">M</th>
+                  <th title="Won">W</th>
+                  <th title="Loss">L</th>
+                  <th title="Net run rate">NRR</th>
+                  <th title="Points">PTS</th>
                 </tr>
               </thead>
               <tbody>
@@ -1148,18 +1119,14 @@ function LeaderboardPage() {
                       </span>
                       <strong>{team.teamName}</strong>
                     </td>
-                    <td>{team.players}</td>
-                    <td>{formatLakhs(team.spentLakhs)}</td>
                     <td>{team.matchStats?.matchesPlayed ?? 0}</td>
+                    <td>{team.matchStats?.wins ?? 0}</td>
+                    <td>{team.matchStats?.losses ?? 0}</td>
                     <td>
-                      {team.matchStats?.wins ?? 0}-
-                      {team.matchStats?.losses ?? 0}
+                      {(team.matchStats?.netRunRate ?? 0) > 0
+                        ? `+${(team.matchStats?.netRunRate ?? 0).toFixed(2)}`
+                        : (team.matchStats?.netRunRate ?? 0).toFixed(2)}
                     </td>
-                    <td>
-                      {team.matchStats?.totalRuns ?? 0}/
-                      {team.matchStats?.totalWickets ?? 0}
-                    </td>
-                    <td>{team.matchStats?.rating ?? 0}</td>
                     <td className="gold-cell">
                       {team.points.toLocaleString()}
                     </td>
@@ -1182,9 +1149,6 @@ function LeaderboardPage() {
             )}
           </div>
         </section>
-        <p className="demo-disclaimer">
-          Match statistics are separate from league points.
-        </p>
       </div>
     </RoomLayout>
   );

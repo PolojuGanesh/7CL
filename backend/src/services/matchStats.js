@@ -1,7 +1,54 @@
+function getNetRunRateChange(game, won) {
+  if (game.superOverNumber > 0 || !game.firstInnings || !game.secondInnings)
+    return 0;
+
+  let margin;
+  if (game.winType === "CHASE_SUCCESS") {
+    const ballsRemaining =
+      game.oversPerInnings * 6 - game.secondInnings.legalBalls;
+    margin = Math.max(0, ballsRemaining) * 0.05;
+  } else if (game.winType === "RUNS_MARGIN") {
+    margin =
+      Math.abs(game.firstInnings.score - game.secondInnings.score) * 0.05;
+  } else {
+    return 0;
+  }
+
+  return won ? margin : -margin;
+}
+
+export function resetParticipantMatchStats(participants) {
+  return participants.map((participant) => ({
+    ...participant,
+    points: 0,
+    matchStats: {
+      matchesPlayed: 0,
+      wins: 0,
+      losses: 0,
+      netRunRate: 0,
+      totalRuns: 0,
+      totalWickets: 0,
+      fours: 0,
+      fives: 0,
+      sixes: 0,
+      highestScore: 0,
+      rating: 0,
+      winPercentage: 0,
+    },
+  }));
+}
+
 export function applyCompletedMatchStats(participants, game) {
   const innings = game.inningsHistory ?? [];
   return participants.map((participant) => {
     const participantId = String(participant.userId);
+    if (
+      participantId !== String(game.winner) &&
+      participantId !== String(game.loser)
+    ) {
+      return participant;
+    }
+
     const battingInnings = innings.filter(
       (entry) => String(entry.battingPlayer) === participantId,
     );
@@ -20,14 +67,18 @@ export function applyCompletedMatchStats(participants, game) {
     const won = String(game.winner) === participantId;
     const wins = (matchStats.wins ?? 0) + (won ? 1 : 0);
     const losses = (matchStats.losses ?? 0) + (won ? 0 : 1);
+    const netRunRate =
+      (matchStats.netRunRate ?? 0) + getNetRunRateChange(game, won);
 
     return {
       ...participant,
+      points: (participant.points ?? 0) + (won ? 2 : 0),
       matchStats: {
         ...matchStats,
         matchesPlayed,
         wins,
         losses,
+        netRunRate: Math.round(netRunRate * 100) / 100,
         totalRuns:
           (matchStats.totalRuns ?? 0) +
           battingInnings.reduce((sum, item) => sum + item.score, 0),

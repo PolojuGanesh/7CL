@@ -31,6 +31,7 @@ import {
 import {
   applyCompletedMatchStats,
   createMatchResult,
+  resetParticipantMatchStats,
 } from "../services/matchStats.js";
 
 const router = Router();
@@ -388,7 +389,12 @@ router.get(
         points: participant.points,
         matchStats: participant.matchStats,
       }))
-      .sort((left, right) => right.points - left.points);
+      .sort(
+        (left, right) =>
+          right.points - left.points ||
+          (right.matchStats?.netRunRate ?? 0) -
+            (left.matchStats?.netRunRate ?? 0),
+      );
     response.json({ leaderboard });
   }),
 );
@@ -533,7 +539,14 @@ router.post(
         status: room.status,
         updatedAt: room.updatedAt,
       },
-      { $set: { matches: refreshedMatches } },
+      {
+        $set: {
+          matches: refreshedMatches,
+          participants: resetParticipantMatchStats(
+            room.participants.map((participant) => participant.toObject()),
+          ),
+        },
+      },
       { new: true, runValidators: true },
     );
     if (!updatedRoom) {
